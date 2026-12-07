@@ -1,0 +1,16 @@
+{
+  "cuts": [12.4, 25.03],
+  "words": [
+    { "start": 0.1, "end": 0.42, "text": "hello" },
+    { "start": 0.48, "end": 0.9, "text": "everyone" }
+  ],
+  "end_card_start": 42.3,
+  "title": ["LINE ONE", "LINE TWO"],
+  "cover_title": ["LINE ONE", "LINE TWO"],
+  "folder_name": "LINE ONE LINE TWO",
+  "text_boxes": [
+    { "name": "caption", "x0": 200, "y0": 1510, "x1": 880, "y1": 1650, "t": 3.0 },
+    { "name": "opening title", "x0": 120, "y0": 700, "x1": 960, "y1": 960, "t": 0.5 }
+  ],
+  "cover_title_box": { "y0": 1180, "y1": 1320, "image_height": 1920 }
+}

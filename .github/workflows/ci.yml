@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # FFmpeg is only installed on the CI runner, to generate synthetic test media.
+      - name: Install FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+
+      - name: Install development tools
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+
+      - name: Type check
+        run: python -m mypy
+
+      - name: Tests
+        run: python -m pytest
+
+      - name: Bootstrap dry run and doctor (no install)
+        run: |
+          python bootstrap/pipecut_bootstrap.py --dry-run --with motion,cutout,transcribe
+          python bootstrap/pipecut_bootstrap.py --dry-run --with motion --mode hyperframes-only
+          python bootstrap/pipecut_bootstrap.py doctor
+
+  install:
+    # Follows INSTALL.md on a clean runner: real install of the core component, re-run, worked example, uninstall.
+    name: install from scratch / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # macOS/Linux: FFmpeg is a prerequisite you install yourself (INSTALL.md, step 0).
+      # Windows: nothing is pre-installed on purpose, so the bootstrap downloads the pinned build and checks its sha256.
+      - name: Install FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+
+      - name: Bootstrap (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\bootstrap.ps1 --dry-run
+          .\bootstrap.ps1 --yes --accept-licenses
+          .\bootstrap.ps1 --yes --accept-licenses
+          .\bootstrap.ps1 doctor
+      - name: Bootstrap (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: |
+          sh bootstrap.sh --dry-run
+          sh bootstrap.sh --yes --accept-licenses
+          sh bootstrap.sh --yes --accept-licenses
+          sh bootstrap.sh doctor
+
+      - name: Worked example (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\.venv\Scripts\python examples\synthetic\run_example.py
+      - name: Worked example (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: .venv/bin/python examples/synthetic/run_example.py
+
+      - name: Uninstall (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\bootstrap.ps1 uninstall --yes
+      - name: Uninstall (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: sh bootstrap.sh uninstall --yes

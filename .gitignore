@@ -1,0 +1,40 @@
+# Local environments and downloads (created by the bootstrap)
+.venv/
+.pipecut/
+models/
+node_modules/
+
+# Media and outputs (never committed; tests generate their media at run time)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+outputs/
+work/
+inputs/
+
+# Secrets and local settings
+.env
+.env.*
+settings.local.json
+pipecut.config.yaml
+
+# Python / tool caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Internal drafts from the license audit (kept locally, not published)
+docs-draft/
+
+# OS files
+.DS_Store
+Thumbs.db

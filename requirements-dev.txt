@@ -1,0 +1,7 @@
+# Development tools (pinned). Install into the project venv:
+#   python -m pip install -r requirements-dev.txt
+pyyaml==6.0.4
+pytest==9.2.0
+ruff==0.17.6
+mypy==2.4.1
+types-PyYAML==6.0.12.20261206

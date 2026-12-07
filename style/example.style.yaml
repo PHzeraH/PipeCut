@@ -1,0 +1,86 @@
+# PipeCut example style guide.
+#
+# The quality gate (skills/quality-gate) reads the sections marked [gate].
+# Copy this file, change the numbers, and pass it with:  pipecut-qc video.mp4 --style my.style.yaml
+# Missing keys fall back to the values shown here. A typo inside a [gate] section is an error,
+# so a rule is never switched off by accident. Other top-level sections are read by other skills.
+
+name: example-vertical
+
+# [gate] output frame
+frame:
+  width: 1080
+  height: 1920
+  pix_fmt: yuv420p
+  color: bt709
+
+# [gate] allowed duration per format, [min, max] in seconds
+durations_s:
+  cut: [90, 175]     # highlight cut from a longer recording
+  news: [0, 90]      # presenter video (news, tutorial)
+
+# [gate] loudness (EBU R128)
+loudness:
+  integrated_lufs: -14.0
+  tolerance_lu: 0.5          # accepted: -14.5 to -13.5 LUFS
+  true_peak_max_dbtp: -1.0
+
+# [gate] pauses inside the speech (applies to the formats listed)
+silence:
+  max_gap_s: 0.20
+  threshold_db: -32
+  formats: [news]
+
+# [gate] edit points (needs "cuts" in the metadata JSON)
+cut_points:
+  silence_db: -40            # the quietest point near the edit must be below this
+  search_window_s: 0.06      # look ±60 ms around the nominal edit time
+  word_margin_s: 0.06        # with word timings: no word may cross the edit by more than this
+  energy_check_formats: [news]   # cut videos often have game/music audio under speech: use word timings
+
+# [gate] picture after the last spoken word, before the end card (or the end), [min, max] seconds
+ending_breath_s:
+  cut: [0.8, 1.2]
+  news: [0.6, 2.0]
+
+# [gate] audio level that counts as speech when no word timings are given
+speech_threshold_db: -35
+
+# [gate] text must stay inside this area (pixels from each edge)
+safe_area_px:
+  top: 220
+  bottom: 250
+  left: 0
+  right: 140
+  right_applies_below_y: 1000   # the right margin protects the app buttons, which sit in the lower half
+
+# [gate] cover image
+cover:
+  title_band: [0.58, 0.72]   # vertical centre of the cover title, as a fraction of the height
+
+# [gate] audio/video stream alignment
+av_alignment:
+  start_tolerance_frames: 1
+  duration_tolerance_s: 0.15
+
+# [gate] black picture
+black_frames:
+  min_duration_s: 0.05
+  pixel_threshold: 0.08
+  ignore_last_s: 1.5         # a fade at the very end is allowed
+
+# [gate] frozen picture
+frozen_frames:
+  noise: 0.0005
+  min_duration_s: 0.35
+  ignore_last_s: 2.5         # a still end card is allowed
+
+# [captions skill, planned for 0.2] not read by the quality gate yet
+captions:
+  font_px: 66
+  line_height: 1.05
+  max_width_px: 680
+  centre_y_px: 1580
+  max_lines: 2
+  words_per_line: [3, 4]
+  active_word_color: "#FCD200"

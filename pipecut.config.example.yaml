@@ -1,0 +1,43 @@
+# PipeCut configuration example.
+# Copy to pipecut.config.yaml (ignored by git) and edit. Every path is configurable;
+# relative paths are relative to the PipeCut folder. Nothing in PipeCut is hard-coded
+# to a drive, a user name or a machine.
+# v0.1.0: the quality gate takes its options on the command line; the skills planned for 0.2 read this file.
+
+paths:
+  inputs: ./inputs            # raw recordings (read-only for PipeCut: never modified)
+  work: ./work                # intermediate files, one sub-folder per video
+  outputs: ./outputs          # finished videos, one folder per video, never overwritten
+  models: ./.pipecut/models   # downloaded models (planned components)
+  tools: ./.pipecut/tools     # downloaded tools such as a portable FFmpeg
+
+tools:
+  ffmpeg: ""                  # empty = PIPECUT_FFMPEG, then .pipecut/tools, then PATH
+  ffprobe: ""
+
+style: ./style/example.style.yaml
+
+quality_gate:
+  default_format: cut         # cut | news
+  block_export_on_fail: true
+
+inputs:
+  extensions: [.mp4, .mov, .mkv, .webm]
+  skip_if_modified_within_minutes: 5   # do not touch files that are still being written
+  move_after_export: false             # true = move the raw file into the output folder after export
+
+outputs:
+  version_suffix: "_v{n}"     # an existing folder becomes _v2, _v3, ...
+
+motion:
+  mode: full                  # full | hyperframes-only (hyperframes-only never uses Remotion)
+  use_gsap: false             # optional; requires accepting GSAP's license
+
+cutout:
+  model: isnet-general-use    # fixed: rembg's default model is not allowed (commercial restriction)
+
+performance:
+  heavy_jobs_in_parallel: 1   # renders, transcription and upscaling run one at a time
+
+privacy:
+  telemetry: false            # there is no telemetry; this key exists only to make that explicit
