@@ -24,7 +24,7 @@ Where this release was tested is listed in [Tested systems](#tested-systems) at 
 | Python 3.11 or newer | everything | https://www.python.org/downloads/ |
 | Git | to download PipeCut | https://git-scm.com/downloads (or download the ZIP from the GitHub page) |
 | FFmpeg (with ffprobe) | quality gate | https://ffmpeg.org/download.html (on Windows the bootstrap can download a pinned build into the project folder) |
-| Node.js 20 or newer | only the planned `motion` component | https://nodejs.org/en/download |
+| Node.js 20 or newer | only the `motion` skill | https://nodejs.org/en/download |
 | Claude Code (optional) | to let an agent run PipeCut | https://docs.anthropic.com/en/docs/claude-code (your own account) |
 
 Get PipeCut and enter its folder:
@@ -137,9 +137,21 @@ sh bootstrap.sh --yes --accept-licenses
 
 ---
 
-## Step 4 (optional, planned components)
+## Step 4 (optional components)
 
-Other components are listed in `manifest.lock.json` and can be previewed now:
+**Available now: `sfx`**, two transition sounds (CC0, pinned by sha256, saved in `.pipecut/models/sfx/`):
+
+```powershell
+.\bootstrap.ps1 --with sfx
+```
+```sh
+sh bootstrap.sh --with sfx
+```
+
+**The `motion` components** (captions, layout switch, slow replay) have their own pinned install with `npm ci`, inside
+`skills/motion`. Read [skills/motion/SKILL.md](skills/motion/SKILL.md) and the Remotion notice below first.
+
+**Planned.** Other components are listed in `manifest.lock.json` and can be previewed now:
 
 ```powershell
 .\bootstrap.ps1 --dry-run --with motion
@@ -147,7 +159,7 @@ Other components are listed in `manifest.lock.json` and can be previewed now:
 .\bootstrap.ps1 --dry-run --with transcribe,cutout
 ```
 
-The skills that use them are **planned for version 0.2** (see docs/roadmap.md). Notes:
+The skills that use them are **still being built for version 0.2** (see docs/roadmap.md). Notes:
 
 - **Remotion** (in `motion`) is **not open source**: free for individuals and teams of up to 3 people;
   larger companies need a Company License (https://www.remotion.dev/license). The bootstrap shows the

@@ -58,6 +58,22 @@ jobs:
           python bootstrap/pipecut_bootstrap.py --dry-run --with motion --mode hyperframes-only
           python bootstrap/pipecut_bootstrap.py doctor
 
+  motion:
+    name: motion skill type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the pinned packages and type check
+        working-directory: skills/motion
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run typecheck
+
   install:
     # Follows INSTALL.md on a clean runner: real install of the core component, re-run, worked example, uninstall.
     name: install from scratch / ${{ matrix.os }}

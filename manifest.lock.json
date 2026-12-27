@@ -2,16 +2,17 @@
   "schema": 1,
   "project": "PipeCut",
   "manifest_version": "0.1.0",
-  "checked_on": "2026-12-07",
+  "checked_on": "2026-12-27",
   "notes": [
     "Every tool is downloaded by the bootstrap from its official source, on the user's machine, under its author's license. This repository contains none of them.",
     "sha256 = \"TO_VERIFY\" means the hash has not been pinned yet. The bootstrap REFUSES to install such items unless --allow-unverified is passed.",
     "For pip items, sha256 may be a list: every file PyPI publishes for the pinned version (all wheels and the sdist); pip then runs with --require-hashes --no-deps. All items of the 'core' component are pinned; planned components (status 'planned (0.2)') are pinned when their skill ships.",
-    "Versions were the latest stable releases on the official sources on the checked_on date. Core items were re-checked on that date: PyYAML 6.0.4 on PyPI, FFmpeg 9.1 essentials build on gyan.dev (linked from ffmpeg.org)."
+    "Versions were the latest stable releases on the official sources on 2026-12-07. On 2026-12-27 Remotion, rembg, CTranslate2 and Node.js were checked again and updated, and the sfx component was added; the core items were not changed."
   ],
   "allowed_download_hosts": [
     "www.gyan.dev",
-    "github.com"
+    "github.com",
+    "raw.githubusercontent.com"
   ],
   "components": {
     "core": {
@@ -50,6 +51,14 @@
         "remotion-cli",
         "hyperframes",
         "chrome-headless-shell"
+      ]
+    },
+    "sfx": {
+      "status": "available",
+      "description": "Two soft transition sounds for the motion skill (CC0).",
+      "items": [
+        "sfx-whoosh-medium-soft",
+        "sfx-swish-soft"
       ]
     },
     "gsap": {
@@ -259,7 +268,7 @@
       "kind": "pip",
       "package": "ctranslate2",
       "component": "transcribe",
-      "version": "4.9.2",
+      "version": "4.9.5",
       "source": "https://github.com/OpenNMT/CTranslate2",
       "license": "MIT",
       "license_url": "https://github.com/OpenNMT/CTranslate2/blob/master/LICENSE",
@@ -281,7 +290,7 @@
       "name": "node",
       "kind": "prerequisite",
       "component": "motion",
-      "version": "26.14.0",
+      "version": "26.15.1",
       "min_version": "20",
       "source": "https://nodejs.org/en/download",
       "license": "MIT",
@@ -293,7 +302,7 @@
       "kind": "npm",
       "package": "remotion",
       "component": "motion",
-      "version": "4.0.548",
+      "version": "4.0.551",
       "skip_in_modes": [
         "hyperframes-only"
       ],
@@ -309,7 +318,7 @@
       "kind": "npm",
       "package": "@remotion/cli",
       "component": "motion",
-      "version": "4.0.548",
+      "version": "4.0.551",
       "skip_in_modes": [
         "hyperframes-only"
       ],
@@ -344,6 +353,40 @@
       "sha256": "N/A (not downloaded by PipeCut)"
     },
     {
+      "name": "sfx-whoosh-medium-soft",
+      "kind": "file",
+      "component": "sfx",
+      "version": "SFX Kit 1.0.0 (commit 92780e7)",
+      "source": "https://github.com/wyzowl/sfx-kit",
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/wyzowl/sfx-kit/blob/main/LICENSE",
+      "license_note": "Public domain dedication: commercial use allowed, credit not required.",
+      "platforms": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav",
+          "dest": "sfx/whoosh-medium-soft.wav",
+          "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
+        }
+      }
+    },
+    {
+      "name": "sfx-swish-soft",
+      "kind": "file",
+      "component": "sfx",
+      "version": "SFX Kit 1.0.0 (commit 92780e7)",
+      "source": "https://github.com/wyzowl/sfx-kit",
+      "license": "CC0-1.0",
+      "license_url": "https://github.com/wyzowl/sfx-kit/blob/main/LICENSE",
+      "license_note": "Public domain dedication: commercial use allowed, credit not required.",
+      "platforms": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-soft.wav",
+          "dest": "sfx/swish-soft.wav",
+          "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab"
+        }
+      }
+    },
+    {
       "name": "gsap",
       "kind": "npm",
       "package": "gsap",
@@ -361,7 +404,7 @@
       "package": "rembg",
       "extras": "[cpu]",
       "component": "cutout",
-      "version": "2.0.89",
+      "version": "2.0.98",
       "source": "https://github.com/danielgatis/rembg",
       "license": "MIT",
       "license_url": "https://github.com/danielgatis/rembg/blob/main/LICENSE.txt",

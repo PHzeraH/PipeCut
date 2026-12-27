@@ -49,10 +49,12 @@ diz `PASS` ou `FAIL` e aponta o segundo exato de cada problema.
 | **Exemplo completo** (`examples/synthetic`) | ✅ pronto | Gera uma "gravação bruta" sintética, faz um corte **errado** (reprova) e um **certo** (passa) e roda o portão nos dois. |
 | **Regras do agente** (`CLAUDE.md`) | ✅ pronto | O que um agente de IA pode e não pode fazer na sua máquina. |
 | **Testes e CI** | ✅ pronto | Testes com mídia sintética; CI em Windows, macOS e Linux, inclusive uma instalação do zero. |
-| Conferir a gravação bruta, transcrever, escolher trechos, cortar, legendar, títulos animados, painel | 🔜 versão 0.2 | Planejado no [roteiro](docs/roadmap.md). |
+| **Movimento** (`skills/motion`) | 🧩 componentes prontos, em desenvolvimento para a 0.2 | Legenda palavra por palavra, transição entre tela dividida e câmera cheia com som, replay lento e o [layout de react de clipe](docs/layouts/clip-reaction.md), como componentes do Remotion. |
+| Conferir a gravação bruta, transcrever, escolher trechos, cortar, títulos animados, painel | 🔜 versão 0.2 | Planejado no [roteiro](docs/roadmap.md). |
 
 Em resumo: **hoje o PipeCut instala as ferramentas e confere vídeos prontos**, feitos em qualquer editor
-(Premiere, CapCut, DaVinci, ffmpeg...). A edição automática é o próximo passo.
+(Premiere, CapCut, DaVinci, ffmpeg...). Os componentes de movimento já servem para quem renderiza por código.
+A edição automática é o próximo passo.
 
 ## Como funciona
 
@@ -86,11 +88,12 @@ Em resumo: **hoje o PipeCut instala as ferramentas e confere vídeos prontos**, 
 | `bootstrap.ps1`, `bootstrap.sh`, `bootstrap/` | O instalador (Windows e macOS/Linux; a lógica é a mesma, em Python) |
 | `manifest.lock.json` | O que pode ser instalado: versão, endereço oficial, licença e sha256 |
 | `skills/quality-gate/` | O portão de qualidade (`pipecut_qc`), a documentação dele (`SKILL.md`) e os testes |
+| `skills/motion/` | Legenda, transições, replay lento e rodapé (Remotion), com exemplo |
 | `style/example.style.yaml` | Guia de estilo de exemplo: copie e mude os números |
 | `templates/metadata.example.json` | Modelo dos metadados opcionais de um vídeo |
 | `examples/synthetic/` | Exemplo completo, antes e depois |
 | `CLAUDE.md` | Regras para agentes de IA |
-| `docs/` | Como o instalador funciona e o roteiro |
+| `docs/` | Como o instalador funciona, layouts e o roteiro |
 | `tests/`, `.github/` | Testes do repositório e CI |
 
 ## Passo a passo
@@ -326,6 +329,8 @@ autor, na sua máquina, sob a licença do autor, e registra o seu aceite. Veja [
 |---|---|
 | Instalar, conferir, desfazer | [INSTALL.md](INSTALL.md) |
 | Portão de qualidade: checagens, opções, metadados | [skills/quality-gate/SKILL.md](skills/quality-gate/SKILL.md) |
+| Movimento: legenda, transições, replay, sons | [skills/motion/SKILL.md](skills/motion/SKILL.md) |
+| Layout de react de clipe | [docs/layouts/clip-reaction.md](docs/layouts/clip-reaction.md) |
 | Exemplo completo | [examples/README.md](examples/README.md) |
 | Formato do guia de estilo | [style/example.style.yaml](style/example.style.yaml) |
 | Como o instalador funciona | [docs/bootstrap.md](docs/bootstrap.md) |

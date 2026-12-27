@@ -15,7 +15,8 @@ creator or channel.
 4. Never run `sudo`, never ask for administrator rights, never change PATH, permissions,
    execution policy, shell profiles or global git/npm/pip configuration.
 5. Never download and run a remote script. Only the bootstrap downloads, only from
-   `manifest.lock.json`.
+   `manifest.lock.json`. The one exception is `npm ci --ignore-scripts` in `skills/motion`, after the
+   Remotion notice and an explicit "yes": its versions and hashes are pinned in `package-lock.json`.
 
 ## 2. Files
 1. Source recordings are read-only. Never modify, re-encode in place or delete them.
@@ -45,6 +46,7 @@ creator or channel.
 | Skill | State |
 |---|---|
 | `skills/quality-gate` | implemented |
+| `skills/motion` | components implemented (captions, layout switch, slow replay, clip-reaction footer) |
 
 Other skills are planned (see `docs/roadmap.md`) and are not in this release: do not try to run them.
 
@@ -59,7 +61,17 @@ Read a skill's `SKILL.md` before using it.
 3. **Reaction videos:** keep the source audio as recorded (one final linear loudness normalisation only;
    no noise reduction, gate, voice isolation, separation, ducking or dynamic compression), never speed up the
    reacted video, keep it continuous from its first frame, and crop it anchored at the centre without cutting
-   the main subject.
+   the main subject. In the clip-reaction layout the clip is shown whole: crop only the browser and the site
+   (`docs/layouts/clip-reaction.md`).
+4. **Captions have one place.** Keep the style guide's height in every video. A layout may have an exception only
+   if the person asked for it, only while that layout is on screen, and never as the new default.
+5. **Subtle movement.** Everything enters fast and brakes, nothing at constant speed; no flash, shake or glitch.
+   Sounds only on layout switches and replays, well below the voice.
+6. **Show before applying.** For a new look, make a still and then a short preview, wait for the "yes", apply it to
+   one video, and only then to the others. Names read from the screen are copied letter by letter, never guessed.
+7. **Update tools one at a time.** Keep the previous lock file, render the same 10 s before and after, compare frame
+   count, colour, loudness and picture, and go back if anything got worse. Recent FFmpeg versions refuse `-vsync`:
+   use `-fps_mode`.
 
 ## 7. Licenses
 - PipeCut is PolyForm Noncommercial 1.0.0. If the person's use is commercial, point them to

@@ -75,7 +75,7 @@ frozen_frames:
   min_duration_s: 0.35
   ignore_last_s: 2.5         # a still end card is allowed
 
-# [captions skill, planned for 0.2] not read by the quality gate yet
+# [motion skill] defaults of WordCaptions; not read by the quality gate yet
 captions:
   font_px: 66
   line_height: 1.05
@@ -83,4 +83,23 @@ captions:
   centre_y_px: 1580
   max_lines: 2
   words_per_line: [3, 4]
-  active_word_color: "#FCD200"
+  active_word_color: "#FCD200"   # if your logo has a similar colour, use exactly the same one
+
+# [motion skill] defaults of skills/motion; not read by the quality gate yet
+motion:
+  enter_curve: [0.16, 1, 0.3, 1]     # enters fast and brakes; nothing moves at constant speed
+  exit_curve: [0.65, 0, 0.35, 1]     # zooms and exits
+  enter_s: [0.25, 0.45]              # duration of an entrance, [min, max]
+  caption_word_s: 0.33               # one word: grows from 50% to 100% in place
+  layout_switch_s: 0.4               # split screen <-> full camera
+  replay_speed: 0.5
+  replay_on_screen_s: [3, 5]
+  max_replays_per_video: 1
+  sound_below_voice_db: 12
+  min_gap_between_sounds_s: 6
+  sound_volume:
+    whoosh-medium-soft: 0.8
+    swish-soft: 0.6
+  sound_files:                       # inside .pipecut/models, after the bootstrap with --with sfx
+    sfx-whoosh-medium-soft: sfx/whoosh-medium-soft.wav
+    sfx-swish-soft: sfx/swish-soft.wav
