@@ -1,0 +1,20 @@
+{
+  "name": "pipecut-motion",
+  "private": true,
+  "description": "Movement components for vertical videos, rendered with Remotion.",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "example": "remotion render example/index.tsx Example out/example.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
+  }
+}

@@ -3,7 +3,7 @@
 PipeCut grows in small releases. A part only enters the repository when it works and has tests;
 until then it is listed here.
 
-## 0.1.0 (this release)
+## 0.1.0 (released)
 
 - Bootstrap for Windows, macOS and Linux: project-folder installs, plan and licenses shown first,
   pinned versions, sha256 checked, `--dry-run`, `doctor`, `uninstall`.
@@ -11,7 +11,16 @@ until then it is listed here.
 - Worked example with synthetic media (`examples/synthetic`).
 - Agent rules (`CLAUDE.md`), license and policy documents, tests and CI on the three systems.
 
-## 0.2.0 (planned)
+## 0.2.0 (in progress)
+
+Already in the repository:
+
+- **`motion` components** (`skills/motion`): word-by-word captions that come from behind, the split-screen/full-camera
+  switch, the slow replay of the main moment, and the easing curves. Type-checked in CI, with a synthetic example.
+- **Clip-reaction layout** (`docs/layouts/clip-reaction.md`) and its footer component.
+- **`sfx` component** in the bootstrap: two CC0 transition sounds, pinned by sha256.
+
+Still planned:
 
 | Skill | Scope |
 |---|---|
@@ -19,10 +28,10 @@ until then it is listed here.
 | `transcribe` | Local transcription with faster-whisper; word timings saved as JSON; models in `.pipecut/models`; CPU or GPU. Nothing is sent anywhere. |
 | `select-moments` | Split the transcript into topic blocks; one topic per video; a written plan (start, end, what was left out and why) before any rendering. |
 | `cut` | Cut on sentence boundaries, in silence, picture and sound from the same source segment, frame-aligned; never overwrite outputs. |
-| `captions` | Word-by-word captions from the word timings, styled by the style guide, inside the safe area; boxes written to the metadata so the gate can check them. |
-| `motion` | Titles and end cards rendered from code (HyperFrames; Remotion optional, see its license notice). |
+| `captions` | Build the caption pages from the word timings (the component that draws them is ready); boxes written to the metadata so the gate can check them. |
+| `motion` | Titles and end cards; a HyperFrames version for people who cannot use Remotion; hashes pinned in the bootstrap. |
 | `results` | Export only after the gate passes; versioned output folders; local, private log of what was produced and how it performed. |
-| Templates | A split-screen template (camera on top, content below) and a presenter template, with neutral branding. |
+| Templates | Complete split-screen and presenter templates, with neutral branding. |
 | Dashboard | A local, read-only dashboard (overview and per-video screens) fed by an append-only event log. |
 
 The components these skills need (faster-whisper, Remotion/HyperFrames, rembg with `isnet-general-use`, fonts...)

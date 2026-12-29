@@ -28,7 +28,7 @@ and is covered by tests.
 ## Hash policy
 `manifest.lock.json` lists the sha256 of every downloadable file. For pip items it is the list of
 every file PyPI publishes for the pinned version, and pip runs with `--require-hashes --no-deps`.
-All `core` items are pinned. Items of planned components stay `TO_VERIFY` until their skill ships,
+All `core` and `sfx` items are pinned. Items of planned components stay `TO_VERIFY` until their skill ships,
 and the bootstrap refuses them unless `--allow-unverified` is given.
 Downloads are only allowed from `allowed_download_hosts`, over HTTPS, and are verified before
 extraction. Archives are extracted with path checks.

@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- `skills/motion`: Remotion components for word-by-word captions (each word comes from behind, fast and braking),
+  the split-screen/full-camera switch, the slow replay of the main moment and the easing curves, with a synthetic
+  example and pinned npm versions.
+- Clip-reaction layout: `docs/layouts/clip-reaction.md` and the `SplitFooter` component (series headline, platform,
+  channel), including the clear space the Twitch and YouTube brand pages ask for.
+- Bootstrap component `sfx`: two transition sounds from Wyzowl's SFX Kit (CC0), pinned by commit and sha256.
+- `motion` section in the example style guide; tests that keep the guide, the components and the manifest in step.
+- CI: type check of the motion skill.
+- Agent rules: caption position, subtle movement, preview before applying, updating tools one at a time.
+
+### Changed
+- Pinned versions updated: Remotion 4.0.551, rembg 2.0.98, CTranslate2 4.9.5, Node.js 26.15.1 LTS.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

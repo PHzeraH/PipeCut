@@ -11,6 +11,8 @@ author's license (details in [LICENCAS.md](LICENCAS.md)).
 - **Remotion**: programmatic video with React. https://www.remotion.dev (Remotion License; free for individuals and companies of up to 3 people)
 - **HyperFrames** (HeyGen): renders HTML/CSS animation to video with headless Chrome and FFmpeg. https://github.com/heygen-com/hyperframes (Apache-2.0)
 - **GSAP** (Webflow): JavaScript animation library, optional. https://gsap.com (GSAP Standard "No Charge" License)
+- **React** (Meta and contributors): the component model Remotion uses. https://react.dev (MIT)
+- **SFX Kit** (Wyzowl): the two transition sounds. https://github.com/wyzowl/sfx-kit (CC0-1.0)
 - **FFmpeg**: cutting, encoding, mixing and measuring audio and video. https://ffmpeg.org (LGPL-2.1+; the builds used are GPL)
 - **Chrome Headless Shell / Chromium**: headless browser used by the renderers. https://www.chromium.org (BSD-3-Clause and others)
 
@@ -44,4 +46,4 @@ author's license (details in [LICENCAS.md](LICENCAS.md)).
 - **JetBrains Mono** (JetBrains). https://github.com/JetBrains/JetBrainsMono (OFL-1.1)
 
 ---
-Survey of 2026-12-07. Thank you to all authors and maintainers.
+Survey of 2026-12-07, updated on 2026-12-27. Thank you to all authors and maintainers.

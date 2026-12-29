@@ -54,12 +54,12 @@ def test_manifest_every_tool_has_license_source_and_hash_field() -> None:
 def test_manifest_pins_versions_from_the_license_audit() -> None:
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     versions = {t["name"]: t["version"] for t in data["tools"]}
-    assert versions["remotion"] == "4.0.548"
+    assert versions["remotion"] == "4.0.551"
     assert versions["hyperframes"] == "0.10.17"
     assert versions["gsap"] == "3.15.1"
     assert versions["ffmpeg"] == "9.1"
     assert versions["faster-whisper"] == "1.2.1"
-    assert versions["rembg"] == "2.0.89"
+    assert versions["rembg"] == "2.0.98"
 
 
 def test_rembg_is_pinned_to_isnet() -> None:

@@ -49,10 +49,12 @@ says `PASS` or `FAIL` and points to the exact second of each problem.
 | **Worked example** (`examples/synthetic`) | ✅ done | Generates a synthetic "raw recording", makes a **wrong** cut (fails) and a **right** one (passes) and runs the gate on both. |
 | **Agent rules** (`CLAUDE.md`) | ✅ done | What an AI agent may and may not do on your machine. |
 | **Tests and CI** | ✅ done | Tests with synthetic media; CI on Windows, macOS and Linux, including an install from scratch. |
-| Source check, transcription, moment selection, cutting, captions, motion titles, dashboard | 🔜 version 0.2 | Planned in the [roadmap](docs/roadmap.md). |
+| **Motion** (`skills/motion`) | 🧩 components ready, in development for 0.2 | Word-by-word captions, split-screen/full-camera switch with sound, slow replay and the [clip-reaction layout](docs/layouts/clip-reaction.md), as Remotion components. |
+| Source check, transcription, moment selection, cutting, motion titles, dashboard | 🔜 version 0.2 | Planned in the [roadmap](docs/roadmap.md). |
 
 In short: **today PipeCut installs its tools and checks finished videos**, made in any editor
-(Premiere, CapCut, DaVinci, ffmpeg...). Automatic editing is the next step.
+(Premiere, CapCut, DaVinci, ffmpeg...). The movement components are ready for people who render with code.
+Automatic editing is the next step.
 
 ## How it works
 
@@ -86,11 +88,12 @@ In short: **today PipeCut installs its tools and checks finished videos**, made 
 | `bootstrap.ps1`, `bootstrap.sh`, `bootstrap/` | The installer (Windows and macOS/Linux; the same logic, in Python) |
 | `manifest.lock.json` | What can be installed: version, official address, license and sha256 |
 | `skills/quality-gate/` | The quality gate (`pipecut_qc`), its documentation (`SKILL.md`) and tests |
+| `skills/motion/` | Captions, transitions, slow replay and footer (Remotion), with an example |
 | `style/example.style.yaml` | Example style guide: copy it and change the numbers |
 | `templates/metadata.example.json` | Template for a video's optional metadata |
 | `examples/synthetic/` | Worked example, before and after |
 | `CLAUDE.md` | Rules for AI agents |
-| `docs/` | How the installer works, and the roadmap |
+| `docs/` | How the installer works, layouts and the roadmap |
 | `tests/`, `.github/` | Repository tests and CI |
 
 ## Step by step
@@ -326,6 +329,8 @@ author, on your machine, under its author's license, and records your acceptance
 |---|---|
 | Install, verify, undo | [INSTALL.md](INSTALL.md) |
 | Quality gate: checks, options, metadata | [skills/quality-gate/SKILL.md](skills/quality-gate/SKILL.md) |
+| Motion: captions, transitions, replay, sounds | [skills/motion/SKILL.md](skills/motion/SKILL.md) |
+| Clip-reaction layout | [docs/layouts/clip-reaction.md](docs/layouts/clip-reaction.md) |
 | Worked example | [examples/README.md](examples/README.md) |
 | Style guide format | [style/example.style.yaml](style/example.style.yaml) |
 | How the installer works | [docs/bootstrap.md](docs/bootstrap.md) |
