@@ -19,6 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 - Pinned versions updated: Remotion 4.0.551, rembg 2.0.98, CTranslate2 4.9.5, Node.js 26.15.1 LTS.
+- CI jobs stop after 20 minutes instead of running for up to 6 hours.
+
+### Fixed
+- The worked example never finished with FFmpeg 8.0.1 on Linux (Ubuntu 26.04): the closing silence is now muted instead
+  of trimmed and padded.
 
 ## [0.1.0] - 2026-12-07
 
