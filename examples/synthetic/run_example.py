@@ -70,8 +70,9 @@ def make_before(tools: media.Tools, raw: Path, out: Path) -> None:
 def make_after(tools: media.Tools, raw: Path, out: Path) -> None:
     """The right cut: full-size vertical frame, colour tags, loudness to -14 LUFS, breath at the end."""
     sound_end = CUT_S - BREATH_S
-    # the last sound ends BREATH_S before the end of the picture (silence is padded, picture keeps going)
-    af_cut = f"atrim=0:{sound_end},asetpts=PTS-STARTPTS,apad=whole_dur={CUT_S}"
+    # The last sound ends BREATH_S before the end of the picture: the final stretch is muted. Do not trim and pad it
+    # back (atrim + apad): with video in the same command, FFmpeg 8.0.1 on Linux then never finishes.
+    af_cut = f"volume=0:enable='gte(t,{sound_end})'"
     vf = "crop=608:1080,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p"
     base = ["-ss", str(CUT_IN), "-t", str(CUT_S), "-i", str(raw)]
     # pass 1: measure loudness of the cut sound
